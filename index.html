@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffdeeb;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #d63384; }
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+
+        #noBtn { background-color: #adb5bd; color: white; }
+
+        .sticker { width: 150px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="mainSticker" class="sticker" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4ZjR4bm94bm94bm94bm94bm94bm94bm94bm94bm94bm94JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/c76IJLufpNUMvULn60/giphy.gif" alt="Cute Bear">
+        
+        <h1 id="question">Will you be my Valentine? 💖</h1>
+
+        <div class="buttons">
+            <button id="yesBtn">Yes!</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+        const sticker = document.getElementById('mainSticker');
+
+        let noClickCount = 0;
+        let yesSize = 1.2;
+
+        noBtn.addEventListener('click', () => {
+            noClickCount++;
+            
+            // Make "No" smaller
+            let noScale = Math.max(0.2, 1 - (noClickCount * 0.1));
+            noBtn.style.transform = `scale(${noScale})`;
+
+            // Make "Yes" bigger
+            yesSize += 0.5;
+            yesBtn.style.fontSize = `${yesSize}rem`;
+            yesBtn.style.padding = `${15 + (noClickCount * 5)}px ${25 + (noClickCount * 10)}px`;
+
+            // Change text as they keep saying no
+            const phrases = ["Are you sure? 😦", "Really??", "Think again!", "Pwsssss!! 🥺", "I'll be your good kitty :3"];
+            noBtn.innerText = phrases[Math.min(noClickCount - 1, phrases.length - 1)];
+        });
+
+        yesBtn.addEventListener('click', () => {
+            question.innerText = "Yipeee! Loveee youu soo muchh! 🌹";
+            sticker.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHpueGZ4ZjR4bm94bm94bm94bm94bm94bm94bm94bm94bm94bm94JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/vNo7p6V8nN85H8v0f0/giphy.gif"; // Happy sticker
+            noBtn.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
